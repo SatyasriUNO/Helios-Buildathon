@@ -815,7 +815,7 @@ function mountCanSat(root, opt = {}) {
   root.innerHTML = `<div class="load">Loading CAD model…</div>`;
   const W = () => root.clientWidth, H = () => root.clientHeight;
 
-  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: !!opt.preserve});
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, logarithmicDepthBuffer: true, preserveDrawingBuffer: !!opt.preserve});
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -828,7 +828,7 @@ function mountCanSat(root, opt = {}) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  const camera = new THREE.PerspectiveCamera(32, W() / H(), 1, 20000);
+  const camera = new THREE.PerspectiveCamera(32, W() / H(), 20, 6000);
   camera.position.set(330, 230, 380);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 45, 0); controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -837,7 +837,7 @@ function mountCanSat(root, opt = {}) {
   scene.add(new THREE.HemisphereLight(0xdfffee, 0x0b1a14, 0.55));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(220, 420, 160); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1600}); sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, {left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1600}); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.6;
   scene.add(sun);
   const rim = new THREE.DirectionalLight(0x7fd19b, 0.8); rim.position.set(-300, 120, -260); scene.add(rim);
 
@@ -888,7 +888,8 @@ function mountCanSat(root, opt = {}) {
   function silk(g, text, w, d, pos, color = '#e8e8e2', bg = null) {
     const t = tex((c, W_, H_) => { if (bg) { c.fillStyle = bg; c.fillRect(0, 0, W_, H_); } c.fillStyle = color; c.font = `600 ${H_ * 0.42}px Barlow, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W_ / 2, H_ / 2); }, 512, Math.round(512 * d / w));
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({map: t, transparent: !bg, depthWrite: false}));
-    m.rotation.x = -Math.PI / 2; m.position.set(...pos); g.add(m); return m;
+    m.material.polygonOffset = true; m.material.polygonOffsetFactor = -4; m.material.polygonOffsetUnits = -4;
+    m.rotation.x = -Math.PI / 2; m.position.set(...pos); m.renderOrder = 2; g.add(m); return m;
   }
 
   // ---------------------------------------------------------------- deck geometry (round PCB with rod holes and a cable notch)
@@ -924,6 +925,7 @@ function mountCanSat(root, opt = {}) {
     }
   });
   const label = new THREE.Mesh(new THREE.CylinderGeometry(33.08, 33.08, 22, 96, 1, true, -0.55, 1.1), new THREE.MeshBasicMaterial({map: logo, transparent: true, depthWrite: false}));
+  label.material.polygonOffset = true; label.material.polygonOffsetFactor = -4; label.material.polygonOffsetUnits = -4; label.renderOrder = 2;
   label.position.set(0, 28, 0); label.userData.shell = true; sh1.add(label);
   // ---------------------------------------------------------------- CAPS
   const capsG = part('caps', [0, 0, 0]);
@@ -1172,6 +1174,8 @@ function mountCanSat(root, opt = {}) {
       ? [['Pressure', pres.toFixed(1) + ' hPa'], ['Temp', (24 - 0.0065 * altM).toFixed(1) + ' °C'], ['Humidity', (78 + altM * 0.02).toFixed(0) + ' %'], ['Descent', t < 1.4 ? '9.8 m/s²' : '6.5 m/s']]
       : [['Soil', '41 %'], ['Tilt', (t > 13 ? 4.2 : 0.3).toFixed(1) + '°'], ['Water', '0 cm'], ['Link', 'LoRa TX ✓']]).map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('');
   }
+  const LEFT = new Set(['chute', 'gps', 'caps', 'frame', 'shell', 'bme', 'mpu', 'pwr']);
+  const lblCache = {};
   function leaders() {
     const show = mode === 'exploded' || mode === 'section' || mode === 'xray';
     const w = W(), h = H(); let out = '';
@@ -1180,25 +1184,27 @@ function mountCanSat(root, opt = {}) {
       const d = labels[b.k];
       if (!show || !parts[b.k].group.visible) { d.style.opacity = 0; d.style.pointerEvents = 'none'; continue; }
       v3.copy(parts[b.k].center); parts[b.k].group.localToWorld(v3); v3.project(camera);
-      const x = (v3.x + 1) / 2 * w, y = (1 - v3.y) / 2 * h;
-      items.push({b, d, x, y, left: x < w / 2});
+      const x = Math.round((v3.x + 1) / 2 * w), y = Math.round((1 - v3.y) / 2 * h);
+      const wy = parts[b.k].group.localToWorld(p2.copy(parts[b.k].center)).y;
+      items.push({b, d, x, y, wy, left: LEFT.has(b.k)});
     }
     const colL = 250, colR = w - (w > 820 ? 280 : 20);
     for (const side of [true, false]) {
-      const list = items.filter(i => i.left === side).sort((a, c) => a.y - c.y);
+      const list = items.filter(i => i.left === side).sort((a, c) => c.wy - a.wy);
       let last = side ? root.querySelector('.tb').offsetHeight + 30 : 60;
       for (const it of list) { it.ly = Math.max(it.y, last + 24); last = it.ly; }
       let over = last - (h - 90); if (over > 0) for (const it of list) it.ly -= over * ((it.ly - 60) / Math.max(1, last - 60));
       for (const it of list) {
         const lx = side ? Math.min(colL, it.x - 60) : Math.max(colR - 160, it.x + 60);
-        it.d.style.opacity = 1; it.d.style.pointerEvents = 'auto';
-        const dw = it.d.offsetWidth;
+        it.ly = Math.round(it.ly);
+        if (it.d.style.opacity !== '1') { it.d.style.opacity = 1; it.d.style.pointerEvents = 'auto'; }
+        const dw = lblCache[it.b.k] || (lblCache[it.b.k] = it.d.offsetWidth);
         const left = side ? lx - dw : lx; it.d.style.left = left + 'px'; it.d.style.top = it.ly + 'px';
         const ex = side ? lx : lx;
         out += `<polyline points="${it.x},${it.y} ${(it.x + ex) / 2},${it.ly} ${ex},${it.ly}" fill="none" stroke="${sel === it.b.k ? '#ff5a36' : 'rgba(127,209,155,.55)'}" stroke-width="1.2"/><circle cx="${it.x}" cy="${it.y}" r="2.6" fill="${sel === it.b.k ? '#ff5a36' : '#7fd19b'}"/>`;
       }
     }
-    svg.innerHTML = out;
+    if (out !== leaders.last) { svg.innerHTML = out; leaders.last = out; }
   }
   new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); }).observe(root);
   requestAnimationFrame(frame);
