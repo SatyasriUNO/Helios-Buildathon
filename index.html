@@ -115,6 +115,21 @@ select{width:100%;font:16px Barlow;min-height:44px;padding:0 10px;border-radius:
 details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
 .scroll{overflow-x:auto}
+.leadb{padding:12px 16px;border-radius:12px;background:rgba(242,177,52,.14);border:1px solid rgba(242,177,52,.6);margin-bottom:10px;font-size:15px}
+.leadb b{font:700 24px "Barlow Condensed";color:var(--gold);margin-right:6px}
+.probes{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.probes li{font-size:14px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,#3aa6ff 12%,transparent);display:flex;justify-content:space-between;gap:8px}
+.probes li.al{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.picking #mcv{cursor:crosshair}
+.hudc{position:absolute;left:12px;top:12px;width:250px;background:rgba(10,20,17,.9);color:#e7f2ea;border-radius:12px;padding:10px 12px;z-index:3;font-size:13px}
+.hudc[hidden]{display:none}
+.hudc .hh{display:flex;justify-content:space-between;align-items:center}.hudc .hh b{font:700 16px "Barlow Condensed"}
+.hudc .hh span{font:700 12px "Barlow Condensed";padding:2px 7px;border-radius:5px;background:#3aa6ff;color:#06110d}
+.hudc .hh span.g{background:#7fd19b}.hudc .hh span.a{background:var(--acc);color:#fff}
+.hudc .hb b{font:700 36px/1.05 "Barlow Condensed";margin-right:6px}.hudc .hb span{color:#a9c4b5}
+.hudc .hg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:6px}.hudc .hg div{background:rgba(255,255,255,.06);border-radius:7px;padding:4px 6px}
+.hudc .hg b{display:block;font:600 15px "Barlow Condensed"}.hudc .hg span{font-size:11px;color:#a9c4b5}
+.hudc p{margin:6px 0 0;font-size:12.5px;color:#cfe3d7}
 /* market */
 .bars .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
 .bars .tr{height:38px;border-radius:8px;background:color-mix(in srgb,var(--moss) 12%,transparent);overflow:hidden}
@@ -137,6 +152,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
 @media(max-width:600px){table{font-size:13px}.bars .row{grid-template-columns:1fr}.arr{transform:rotate(90deg);width:100%;text-align:center}.ch{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.flow .chip{opacity:1;transform:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header><nav class="nav" aria-label="Sections">
@@ -152,7 +168,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
    <div class="pill"><i></i>Track: Beyond the Horizon · Open Innovation</div>
    <h1>GeoSentinel</h1>
    <p class="tag">Seeing risks before they become disasters.</p>
-   <p class="lead" style="color:#cfe3d7">An AI-powered geospatial intelligence platform that predicts where landslides will strike in the Western Ghats, shows which roads, villages and power assets will fail with them, and tells district teams what to do before the rain peaks.</p>
+   <p class="lead" style="color:#cfe3d7">An AI-powered geospatial early-warning platform that predicts where landslides and urban floods will strike, shows which roads, villages and hospitals will be cut off and when, drops CanSat probes where no sensor exists, and tells district teams what to do before the rain peaks.</p>
    <div class="btns" style="margin-top:24px"><a class="btn" href="#simulator">Run the simulator</a><a class="btn ghost" href="#solution">How it works</a></div>
    <div class="kpis">
     <div class="kpi"><b data-count="3">0</b><span>core AI modules</span></div>
@@ -163,6 +179,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
   </div>
  </div>
  <div class="band"><div class="wrap">
+  <div class="sec-h rv"><div class="kick">Now running on real data</div><h2>Two real places, three real disasters, one live dashboard.</h2></div>
+  <div class="grid g3" style="margin-bottom:56px">
+   <div class="card rv"><div class="kick">Landslides</div><h3>Wayanad, Kerala</h3><p class="mut">Mundakkai, Chooralmala, Meppadi on the Copernicus 30 m DEM, ESA WorldCover land cover and OpenStreetMap roads and hospitals. Replay: 30 Jul 2024.</p></div>
+   <div class="card rv"><div class="kick">Urban floods</div><h3>KR Puram, Bengaluru</h3><p class="mut">Low-lying hollows, drains and paved surfaces mapped every 100 m. Replays: 4–5 Sep 2022 (Outer Ring Road) and 18–19 May 2025 (Sai Layout, Horamavu).</p></div>
+   <div class="card rv"><div class="kick">Live</div><h3>Forecast every 10 minutes</h3><p class="mut">Open-Meteo rain and soil moisture, live radar loop, NASA satellite imagery and an offline mode for the control room.</p></div>
+   <div class="card rv"><div class="kick">New · CanSat</div><h3>GeoSentinel Probe</h3><p class="mut">A drone-dropped CanSat measures the air on the way down and the soil, tilt and water once it lands, filling gaps no satellite or rain gauge covers. <a href="#cansat">See the mission</a>.</p></div>
+   <div class="card rv"><div class="kick">New · Impact</div><h3>Evacuation routes</h3><p class="mut">Safest road to the nearest school or community hall, avoiding roads predicted to fail, for every threatened place.</p></div>
+   <div class="card rv"><div class="kick">New · Reach</div><h3>Alerts people can read</h3><p class="mut">Every alert in English, Malayalam or Kannada, and Hindi, sent to phones through Telegram.</p></div>
+  </div>
   <div class="sec-h rv"><div class="kick">Three modules, one question</div><h2>Which infrastructure fails in the next landslide, and who gets cut off when it does?</h2></div>
   <div class="grid g3">
    <div class="card mod rv"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="22" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--moss)"/><rect x="36" y="14" width="22" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--moss)"/><path d="M40 40 l6-10 l6 10z" fill="#ff5a36"/><path d="M29 32h6" stroke="#ff5a36" stroke-width="3"/></svg><div class="n">Module 1</div><h3>GeoVision</h3><p class="mut">Satellite change detection. Compares before and after imagery to flag fresh slope scars, debris and vegetation loss, even through monsoon cloud using radar.</p><ul><li>Sentinel-1 SAR + Sentinel-2 optical</li><li>Siamese U-Net change mask</li></ul></div>
@@ -217,7 +242,7 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
   </div>
   <div class="grid g2" style="margin-top:36px">
    <div class="card rv"><div class="kick">Who it is for</div><h3>District and state disaster teams</h3><p class="mut" style="margin-top:8px">State Disaster Management Authorities, district collectors, PWD road divisions, electricity boards and NDRF/SDRF teams who need to decide where to send people and machines, hours before the rain peaks.</p></div>
-   <div class="card rv"><div class="kick">MVP focus</div><h3>Landslides in the Western Ghats first</h3><p class="mut" style="margin-top:8px">One hazard, one region, done properly. Floods and urban waterlogging use the same pipeline and come next, with a new risk model plugged into the same cascade engine and dashboard.</p></div>
+   <div class="card rv"><div class="kick">Built and running</div><h3>Landslides and urban floods, on real data</h3><p class="mut" style="margin-top:8px">Wayanad (landslides) and KR Puram, Bengaluru (urban flooding) run on real terrain, land cover, roads, hospitals and live rainfall, with replays of the Jul 2024, Sep 2022 and May 2025 disasters. Same cascade engine, one dashboard.</p></div>
   </div>
  </div></div>
 </section>
@@ -256,6 +281,62 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
    <div class="rv"><div class="kick">Why the Raspberry Pi is optional</div><h3 style="margin-bottom:12px">Edge mode for when the network goes down</h3><p class="mut">Cell towers and fibre often fail in the same storm. A Raspberry Pi 5 in the district control room holds the latest risk tiles and road graph, keeps running the cascade engine on local rain-gauge readings, and serves the dashboard over local Wi-Fi with no internet needed. When there is a connection, the cloud does the heavy satellite processing.</p></div>
   </div>
  </div></div>
+ <div class="band"><div class="wrap">
+  <div class="sec-h rv"><div class="kick">Reliability</div><h2>Three independent checks on every warning.</h2><p class="lead mut">The AI score is never trusted alone. Each hour, physics, published rainfall thresholds and a 24-run ensemble check it, and the dashboard shows how many of them agree.</p></div>
+  <div class="grid g4">
+   <div class="card rv"><div class="kick">Landslides</div><h3>Slope-stability physics</h3><p class="mut">Infinite-slope Factor of Safety with groundwater from rain (SHALSTAB / TOPMODEL). FS below 1 means the soil should fail. 600 Monte Carlo soil samples give a probability of failure per cell.</p></div>
+   <div class="card rv"><div class="kick">Floods</div><h3>SCS Curve Number runoff</h3><p class="mut">USDA runoff method with wet/dry ground adjustment. Paved land sheds more water; what the drains cannot take collects in low-lying hollows as estimated standing water depth.</p></div>
+   <div class="card rv"><div class="kick">Rainfall</div><h3>Published thresholds</h3><p class="mut">Caine (1980) and Guzzetti (2008) intensity–duration limits for landslides; IMD heavy / very heavy / extremely heavy categories for floods.</p></div>
+   <div class="card rv"><div class="kick">Uncertainty</div><h3>24-run ensemble</h3><p class="mut">The rain forecast is varied ±35 % in amount and ±4 h in timing. Instead of one number, the dashboard shows a confidence band and the chance of reaching ORANGE.</p></div>
+  </div>
+ </div></div>
+</section>
+
+
+<!-- CANSAT -->
+<section class="tab" id="t-cansat">
+ <div class="deep band"><div class="topo"></div><div class="wrap" style="position:relative">
+  <div class="sec-h rv"><div class="kick">GeoSentinel Probe</div><h2 style="color:#fff">A CanSat for the places satellites and rain gauges miss.</h2><p class="lead mut">A soda-can-sized probe, dropped by drone over an ungauged slope or a flooding neighbourhood. It profiles the air on the way down, then stays on the ground as a sensor and streams to the control room.</p></div>
+  <svg class="rv" viewBox="0 0 1200 360" style="width:100%;height:auto;display:block" aria-label="Mission profile: drone drops the CanSat, parachute descent with telemetry, landing, ground sensing, LoRa link to the Raspberry Pi control room">
+   <g fill="none" stroke="rgba(127,209,155,.25)" stroke-width="2"><path d="M0 300 C150 270 260 250 380 280 S620 330 760 300 S1000 250 1200 285"/><path d="M0 330 C180 310 300 300 420 315 S700 345 820 330 S1040 300 1200 318"/></g>
+   <g transform="translate(110 60)"><rect x="-38" y="-6" width="76" height="12" rx="6" fill="#7fd19b"/><circle cx="-44" cy="-10" r="12" fill="none" stroke="#7fd19b" stroke-width="3"/><circle cx="44" cy="-10" r="12" fill="none" stroke="#7fd19b" stroke-width="3"/><rect x="-6" y="6" width="12" height="16" rx="3" fill="#3aa6ff"/></g>
+   <path d="M110 90 C 200 130 260 160 320 200" stroke="#ff5a36" stroke-width="3" stroke-dasharray="8 8" fill="none"><animate attributeName="stroke-dashoffset" values="0;-32" dur="1s" repeatCount="indefinite"/></path>
+   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 70;0 0" dur="6s" repeatCount="indefinite"/><path d="M296 150 Q330 110 364 150 Z" fill="#ff5a36"/><path d="M298 150 L324 182 M362 150 L336 182 M330 150 L330 182" stroke="#e7f2ea"/><rect x="321" y="182" width="18" height="24" rx="3" fill="#3aa6ff"/></g>
+   <g font-family="Barlow, sans-serif" font-size="20" fill="#cfe3d7"><text x="40" y="26">1 · Drone drop, 120–400 m</text><text x="400" y="150">2 · Descent: pressure, temp, humidity, GPS</text><text x="400" y="176" fill="#a9c4b5" font-size="17">profiles the air column, tracks wind drift</text></g>
+   <g transform="translate(690 268)"><rect x="-12" y="-30" width="24" height="32" rx="4" fill="#3aa6ff"/><path d="M0 -30 V-58" stroke="#e7f2ea" stroke-width="2"/><circle r="40" cy="-14" fill="none" stroke="#3aa6ff" stroke-width="2"><animate attributeName="r" values="20;60;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite"/></circle></g>
+   <g font-family="Barlow, sans-serif" font-size="20" fill="#cfe3d7"><text x="560" y="352">3 · On ground: soil, tilt, water</text></g>
+   <path d="M720 230 C 850 150 950 140 1040 170" stroke="#7fd19b" stroke-width="2.5" stroke-dasharray="4 10" fill="none"><animate attributeName="stroke-dashoffset" values="0;-28" dur="1s" repeatCount="indefinite"/></path>
+   <g transform="translate(1100 200)"><rect x="-72" y="-32" width="144" height="64" rx="10" fill="#163a2f" stroke="#7fd19b" stroke-width="2"/><text y="-2" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="20" fill="#fff">Raspberry Pi</text><text y="20" text-anchor="middle" font-family="Barlow, sans-serif" font-size="14" fill="#a9c4b5">control room</text></g>
+   <g font-family="Barlow, sans-serif" font-size="20" fill="#cfe3d7"><text x="790" y="112">4 · LoRa link → model update</text></g>
+  </svg>
+ </div></div>
+
+ <div class="deep band"><div class="wrap">
+  <div class="sec-h rv"><div class="kick">CAD review · Rev A</div><h2 style="color:#fff">Inside the probe.</h2><p class="lead mut">Drag to orbit, click any part. Switch between the assembled can, an exploded view, a cut-away section, X-ray, and the full mission: parachute descent, landing, soil spike into the ground and the LoRa link.</p></div>
+  <div id="cad3d" style="height:min(78vh,680px)"></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="grid g2">
+   <div class="rv"><div class="kick">Smart sensing</div><h3 style="margin-bottom:12px">Kalman filter + CUSUM on every reading</h3><p class="mut">Each sensor channel runs a Kalman filter that smooths noise and estimates how fast the value is changing. A single odd reading is rejected as a glitch. A CUSUM detector adds up evidence that the slope is tilting steadily, so creep is flagged at about 1° instead of waiting for a fixed 3° limit. In 30 noisy test runs it caught every creep and raised no false alarms on a still slope.</p></div>
+   <div class="rv"><div class="kick">Hardware demo</div><h3 style="margin-bottom:12px">Live sensor stream, no hardware needed</h3><p class="mut">The working prototype has a Sensor demo button: a simulated probe sends the exact packets the ESP32 firmware sends, once a second on the way down and every two seconds on the ground, through the same ingest path real hardware will use.</p></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="grid g2">
+   <div class="rv"><div class="kick">On board</div><h3 style="margin-bottom:12px">Sensors and what each one tells the model</h3>
+    <div class="scroll"><table><thead><tr><th>Sensor</th><th>Measures</th><th>Used for</th></tr></thead><tbody>
+     <tr><td>BME280</td><td>Pressure, temperature, humidity</td><td>Altitude during descent, local air profile</td></tr>
+     <tr><td>MPU6050</td><td>Tilt and vibration</td><td>Slope creep before a landslide</td></tr>
+     <tr><td>Capacitive soil probe</td><td>Soil water content</td><td>Replaces the forecast's soil-wetness guess</td></tr>
+     <tr><td>JSN-SR04T ultrasonic</td><td>Water depth</td><td>Confirms street flooding</td></tr>
+     <tr><td>GPS NEO-M8N</td><td>Landing position</td><td>Places the reading on the 100 m grid</td></tr>
+     <tr><td>ESP32 + LoRa</td><td>Radio link</td><td>Reaches the control room without cell towers</td></tr>
+    </tbody></table></div></div>
+   <div class="rv"><div class="kick">Why it matters</div><h3 style="margin-bottom:12px">Ground truth exactly where the model is least sure</h3>
+    <p class="mut">Rain gauges are sparse in the Western Ghats and in fast-growing city wards. After a landslide, roads are closed and nobody can install one. A drone can reach the slope in minutes. Each probe corrects the model within a few hundred metres: wetter-than-forecast soil or a tilt above 3° raises the risk; dry soil lowers it and cuts false alarms.</p>
+    <div class="btns" style="margin-top:22px"><a class="btn" href="#simulator">Deploy one in the simulator</a></div></div>
+  </div>
+ </div></div>
 </section>
 
 <!-- SIMULATOR -->
@@ -273,10 +354,15 @@ footer b{color:#fff;font:700 20px "Barlow Condensed"}
     <div class="kick" style="margin:6px 0 8px">Map layer</div>
     <div class="seg" id="views"></div>
     <button class="sbtn" id="regen" style="width:100%;margin-top:6px">Generate new terrain</button>
+    <div class="kick" style="margin:16px 0 8px">CanSat probes</div>
+    <button class="btn" id="deployC" style="width:100%">Deploy CanSat</button>
+    <ul class="probes" id="probesL"></ul>
+    <button class="sbtn" id="clearC" style="width:100%;margin-top:6px">Clear probes</button>
    </div>
    <div>
+    <div class="leadb" id="leadb"></div>
     <div class="alert" id="alert"></div>
-    <div class="mapwrap" style="margin-top:12px"><canvas id="mcv" aria-label="Landslide risk map of the synthetic Kallar Valley"></canvas><div class="tip" id="tip"></div></div>
+    <div class="mapwrap" style="margin-top:12px"><canvas id="mcv" aria-label="Landslide risk map of the synthetic Kallar Valley"></canvas><div class="tip" id="tip"></div><div class="hudc" id="hudc" hidden><div class="hh"><b id="hcT">CanSat</b><span id="hcP">DESCENT</span></div><div class="hb"><b id="hcA">0</b><span id="hcU">m above ground</span></div><div class="hg" id="hcG"></div><p id="hcV"></p></div></div>
     <div class="legend" id="legend"></div>
     <div class="play"><button class="btn" id="playb" style="min-width:110px">Play 72 h</button><input type="range" id="hour" min="0" max="72" step="1" value="72" style="flex:1 1 200px" aria-label="Hour"><span class="hr" id="hrl"></span></div>
     <div id="hy"><svg id="hys"></svg></div>
@@ -337,6 +423,8 @@ Village cut off = no unblocked road path to Kallar Town hospital</pre><p class="
    <div class="card rv"><h3 style="color:#fff">Dynamic, not static</h3><p class="mut">Risk updates every hour with rainfall and soil wetness, instead of a map printed once a decade.</p></div>
    <div class="card rv"><h3 style="color:#fff">Cascade intelligence</h3><p class="mut">A network graph turns blocked cells into isolated villages, lost hospital access and power outages.</p></div>
    <div class="card rv"><h3 style="color:#fff">Sees through cloud</h3><p class="mut">Radar change detection keeps working during the monsoon weeks when optical satellites are blind.</p></div>
+   <div class="card rv"><h3 style="color:#fff">Own eyes on the ground</h3><p class="mut">Drone-dropped CanSat probes measure soil, tilt and water where no sensor exists, and correct the model on the spot.</p></div>
+   <div class="card rv"><h3 style="color:#fff">From warning to evacuation</h3><p class="mut">Safe routes to relief shelters that avoid the roads about to fail, in the local language.</p></div>
    <div class="card rv"><h3 style="color:#fff">Lead time as output</h3><p class="mut">Every alert states the predicted failure hour and how many hours are left to act.</p></div>
   </div>
  </div></div>
@@ -410,7 +498,8 @@ function hyeto(total,shape){const w=[];for(let t=0;t<72;t++){let v;if(shape==='s
  const s=w.reduce((a,b)=>a+b,0),h=w.map(v=>total*v/s),cum=[0];h.forEach(v=>cum.push(cum[cum.length-1]+v));return{h,cum}}
 function prob(c,cum,m0,veg){const moist=Math.min(1,m0+cum/700),nd=c.ndvi*(1-veg/100);
  const z=-8.1+.115*c.slope+1.7*SOILS[c.soil].w-3.8*nd+.0105*cum*c.rmult+2.1*moist+.7*Math.exp(-c.rd/2.5);return 1/(1+Math.exp(-z))}
-function field(R,cum,m0,veg){const P=new Float32Array(R.cells.length);R.cells.forEach((c,k)=>P[k]=prob(c,cum,m0,veg));return P}
+const hook={fn:null};
+function field(R,cum,m0,veg){const P=new Float32Array(R.cells.length);R.cells.forEach((c,k)=>P[k]=prob(c,cum,m0,veg));if(hook.fn)hook.fn(R,P,cum,m0,veg);return P}
 const FAIL=.82;
 function impact(R,P){let high=0,vhigh=0;for(const p of P){if(p>.55)high++;if(p>.75)vhigh++}
  const failed=R.edges.map(e=>{const v=e.cells.map(c=>P[c]).sort((a,b)=>b-a),m=(v[0]+v[1]+v[2])/3;return{m,f:m>FAIL}});
@@ -422,8 +511,8 @@ function impact(R,P){let high=0,vhigh=0;for(const p of P){if(p>.55)high++;if(p>.
 function timeline(R,cum,m0,veg){const edgeAt=R.edges.map(()=>null),vilAt={},subAt={v:null};const hi=[];
  for(let t=0;t<=72;t++){const P=field(R,cum[t],m0,veg),I=impact(R,P);hi.push(I.high);I.failed.forEach((f,i)=>{if(f.f&&edgeAt[i]===null)edgeAt[i]=t});I.cut.forEach(n=>{if(vilAt[n.id]===undefined)vilAt[n.id]=t});if(I.subRisk&&subAt.v===null)subAt.v=t}
  return{edgeAt,vilAt,subAt:subAt.v,hi}}
-return{NX,NY,SOILS,region,hyeto,prob,field,impact,timeline,rng,noise,FAIL}})();
-
+return{hook,NX,NY,SOILS,region,hyeto,prob,field,impact,timeline,rng,noise,FAIL}})();
+if(typeof module!=='undefined')module.exports=GS;
 
 </script>
 <script>
@@ -433,7 +522,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-IN');
 /* ---------- tabs ---------- */
-const TABS=[['overview','Overview'],['problem','Problem'],['solution','Solution'],['features','Features'],['architecture','Architecture'],['simulator','Simulator'],['market','Market'],['novelty','Scope of novelty'],['team','Team']];
+const TABS=[['overview','Overview'],['problem','Problem'],['solution','Solution'],['features','Features'],['architecture','Architecture'],['cansat','CanSat'],['simulator','Simulator'],['market','Market'],['novelty','Scope of novelty'],['team','Team']];
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join('');
 let cur='overview';
 function show(){const h=location.hash.slice(1);cur=TABS.some(t=>t[0]===h)?h:'overview';
@@ -447,6 +536,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  if(el.dataset.count)count(el);if(el.dataset.w)el.style.width=el.dataset.w+'%';io.unobserve(el)}),{threshold:.15});
 /* ---------- features ---------- */
 const IC={
+ can:'<rect x="16" y="18" width="14" height="20" rx="3"/><path d="M23 18V8M8 14q15-14 30 0"/><circle cx="23" cy="28" r="3" fill="#ff5a36" stroke="none"/>',
+ route:'<circle cx="10" cy="36" r="4"/><path d="M14 36h10a6 6 0 0 0 0-12h-4a6 6 0 0 1 0-12h12"/><path d="M30 8l6 4-6 4" stroke="#ff5a36"/>',
+ lang:'<path d="M6 10h20M16 6v4M10 10c2 8 8 14 14 16M22 10c-2 8-8 14-14 16"/><path d="M26 38l7-18 7 18M29 31h8" stroke="#ff5a36"/>',
  clock:'<circle cx="23" cy="23" r="17"/><path d="M23 13v10l7 5"/>',
  grid:'<path d="M6 6h34v34H6zM6 17h34M6 28h34M17 6v34M28 6v34"/><rect x="28" y="17" width="12" height="11" fill="#ff5a36" stroke="none"/>',
  net:'<circle cx="10" cy="12" r="4"/><circle cx="36" cy="10" r="4"/><circle cx="23" cy="34" r="4"/><path d="M14 12h18M12 15l9 16M34 14l-9 16"/><path d="M27 8l6 8" stroke="#ff5a36"/>',
@@ -455,14 +547,14 @@ const IC={
  why:'<rect x="6" y="8" width="34" height="26" rx="3"/><path d="M12 28v-6M19 28V16M26 28v-9M33 28V13"/><path d="M16 40h14"/>',
  pi:'<rect x="8" y="12" width="30" height="22" rx="3"/><path d="M14 12V7M20 12V7M26 12V7M32 12V7M14 39v-5M32 39v-5"/><circle cx="23" cy="23" r="4" fill="#ff5a36" stroke="none"/>',
  doc:'<path d="M11 5h17l8 8v28H11z"/><path d="M28 5v8h8M16 22h14M16 28h14M16 34h9"/>'};
-const FEATS=[['clock','Hourly risk refresh','Probabilities recompute every hour as rain-gauge and forecast data arrive.'],['grid','Village-level grid','100 m cells instead of district-wide warnings, so decisions can be made village by village.'],['net','Cascade impact engine','Finds which roads close, which villages lose hospital access and which power assets are exposed.'],['bell','Lead-time alerts','Every alert carries the predicted failure hour and the hours left to act, sent by SMS and Telegram.'],['radar','Cloud-proof detection','Sentinel-1 radar spots fresh slope scars through monsoon cloud cover.'],['why','Explainable scores','Tap any red cell to see why: slope, soil, rain or vegetation loss, ranked by SHAP.'],['pi','Offline edge mode','A Raspberry Pi in the control room keeps the dashboard running when the internet goes down.'],['doc','One-click situation report','A printable briefing with maps, at-risk assets and action list for the morning meeting.']];
+const FEATS=[['can','CanSat ground probes','Drone-dropped probes measure soil, tilt and water where there is no sensor, and correct the model on the spot.'],['route','Evacuation routes','Safest road from each threatened place to the nearest relief shelter, avoiding roads about to fail.'],['lang','Alerts in local languages','English, Malayalam or Kannada, and Hindi, sent straight to phones.'],['clock','Hourly risk refresh','Probabilities recompute every hour as rain-gauge and forecast data arrive.'],['grid','Village-level grid','100 m cells instead of district-wide warnings, so decisions can be made village by village.'],['net','Cascade impact engine','Finds which roads close, which villages lose hospital access and which power assets are exposed.'],['bell','Lead-time alerts','Every alert carries the predicted failure hour and the hours left to act, sent by SMS and Telegram.'],['radar','Cloud-proof detection','Sentinel-1 radar spots fresh slope scars through monsoon cloud cover.'],['why','Explainable scores','Tap any red cell to see why: slope, soil, rain or vegetation loss, ranked by SHAP.'],['pi','Offline edge mode','A Raspberry Pi in the control room keeps the dashboard running when the internet goes down.'],['doc','One-click situation report','A printable briefing with maps, at-risk assets and action list for the morning meeting.']];
 $('#feats').innerHTML=FEATS.map(([i,t,d])=>`<div class="card feat rv"><svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg><h3>${t}</h3><p class="mut" style="margin-top:6px">${d}</p></div>`).join('');
 /* ---------- compare ---------- */
-const CMP=[['Updates with live rainfall','no','part','yes'],['Village-level resolution','part','no','yes'],['Detects new slope failures from satellite','no','no','yes'],['Shows impact on roads, hospital access and power','no','no','yes'],['Gives a failure hour and lead time','no','part','yes'],['Recommends specific actions','no','part','yes'],['Runs offline in the control room','part','no','yes']];
+const CMP=[['Own ground sensors where there are none (CanSat)','no','no','yes'],['Evacuation routes to safe shelters','no','no','yes'],['Urban floods as well as landslides','no','part','yes'],['Alerts in local languages','no','part','yes'],['Updates with live rainfall','no','part','yes'],['Village-level resolution','part','no','yes'],['Detects new slope failures from satellite','no','no','yes'],['Shows impact on roads, hospital access and power','no','no','yes'],['Gives a failure hour and lead time','no','part','yes'],['Recommends specific actions','no','part','yes'],['Runs offline in the control room','part','no','yes']];
 const W={yes:'Yes',no:'No',part:'Partly'};
 $('#cmpb').innerHTML=CMP.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v}">${W[v]}</td>`).join('')}</tr>`).join('');
 /* ---------- team ---------- */
-const TDEF=[['Shreya Upadhyay','Team lead · ML and systems','Owns the GeoRisk model, cascade engine and edge deployment.'],['Riddhima Utreja','Geospatial and remote sensing','Builds the Earth Engine pipeline and GeoVision change detection.'],['Gouri Vast','Full-stack and dashboard','Builds the FastAPI backend, Leaflet dashboard and alert service.']];
+const TDEF=[['Devils','Team lead · ML and systems','Owns the GeoRisk model, cascade engine and edge deployment.'],['Teammate two','Geospatial and remote sensing','Builds the Earth Engine pipeline and GeoVision change detection.'],['Teammate three','Full-stack and dashboard','Builds the FastAPI backend, Leaflet dashboard and alert service.'],['Teammate four','Research and pitch','Leads domain research, field validation plan and the final pitch.']];
 let team=TDEF.map(t=>[...t]);try{const s=JSON.parse(localStorage.getItem('gs-team')||'null');if(Array.isArray(s)&&s.length===4)team=s}catch(e){}
 const ini=n=>(String(n).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2)||'?').toUpperCase();
 $('#team').innerHTML=team.map((m,i)=>`<div class="card mem rv"><div class="av" id="av${i}"></div><h3 contenteditable="true" spellcheck="false" data-i="${i}" data-f="0"></h3><p class="kick" style="margin:6px 0" contenteditable="true" data-i="${i}" data-f="1"></p><p class="mut" contenteditable="true" data-i="${i}" data-f="2"></p></div>`).join('');
@@ -512,7 +604,7 @@ function syncCtl(){$('#rain').value=S.total;$('#moist').value=S.m0;$('#veg').val
 function buildRegion(){R=GS.region(S.seed);$('#seedl').textContent=S.seed;cont=[];
  for(let L=Math.ceil(R.e0/100)*100;L<R.e1;L+=100){const p=new Path2D();contour(p,(i,j)=>R.elev[j*NX+i],NX,NY,L);cont.push([L,p])}
  riv=new Path2D();R.ry.forEach((y,i)=>i?riv.lineTo(i+.5,y+.5):riv.moveTo(0,y+.5));riv.lineTo(NX,R.ry[NX-1]+.5);dataset()}
-function recalc(){H=GS.hyeto(S.total,S.shape);T=GS.timeline(R,H.cum,S.m0,S.veg);frame();hyeto();actions()}
+function recalc(){H=GS.hyeto(S.total,S.shape);T=GS.timeline(R,H.cum,S.m0,S.veg);frame();hyeto();actions();leadb()}
 function frame(){P=GS.field(R,H.cum[S.hour],S.m0,S.veg);I=GS.impact(R,P);base();stats();ftl();$('#hour').value=S.hour;$('#hrl').textContent='Hour '+S.hour;hyMark()}
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 function base(){const im=small.getContext('2d').createImageData(NX,NY),d=im.data;
@@ -544,7 +636,7 @@ function draw(t){if(!mW||!R)return;const dpr=Math.min(2,devicePixelRatio||1);mx.
   else{if(cut){mx.strokeStyle=`rgba(224,48,30,${1-pulse})`;mx.lineWidth=2.5;mx.beginPath();mx.arc(x,y,8+pulse*14,0,7);mx.stroke()}
    mx.fillStyle=cut?'#e0301e':'#fff';mx.strokeStyle='#0f2a22';mx.lineWidth=2;mx.beginPath();mx.arc(x,y,6.5,0,7);mx.fill();mx.stroke()}
   const txt=n.t==='sub'?'Substation':n.id,tx=x+12,ty=y;mx.lineWidth=3.5;mx.strokeStyle='rgba(10,20,17,.85)';mx.lineJoin='round';
-  const w=mx.measureText(txt).width,ax=tx+w>mW-4?x-12-w:tx;mx.strokeText(txt,ax,ty);mx.fillStyle=cut?'#ffd0c4':'#fff';mx.fillText(txt,ax,ty)})}
+  const w=mx.measureText(txt).width,ax=tx+w>mW-4?x-12-w:tx;mx.strokeText(txt,ax,ty);mx.fillStyle=cut?'#ffd0c4':'#fff';mx.fillText(txt,ax,ty)});drawProbes(t,X,Y,pulse)}
 /* tooltip */
 const tip=$('#tip');
 function tipAt(e){const r=mc.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,i=Math.floor(px/cw),j=Math.floor(py/(mH/NY));
@@ -615,12 +707,509 @@ function loop(t){const dt=t-last;last=t;
  if(cur==='overview')hero(RM?0:t);
  if(cur==='simulator'){if(S.play){ph=Math.min(72,ph+dt/1000*6);const h=Math.floor(ph);if(h!==S.hour){S.hour=h;frame()}if(ph>=72){S.play=false;syncPlay()}}draw(t)}
  requestAnimationFrame(loop)}
+
+/* ---------- lead time ---------- */
+function leadb(){const fr=T.edgeAt.filter(h=>h!==null),r0=fr.length?Math.min(...fr):null,cuts=Object.entries(T.vilAt).sort((a,b)=>a[1]-b[1]),el=$('#leadb');
+ if(cuts.length){const[v,hc]=cuts[0],a=r0===null?hc:Math.min(r0,hc),lead=hc-a;el.innerHTML=`<b>⏱ ${lead} h to act</b>Alert raised at hour ${a} when the first road fails; ${esc(v)} is cut off at hour ${hc}. Evacuate ${fmt(R.byId[v].pop)} people inside that window.`}
+ else if(r0!==null)el.innerHTML=`<b>⏱ Alert at hour ${r0}</b>The first road fails, but no village loses hospital access in 72 h.`;
+ else el.innerHTML=`<b>✓ No failures</b>No road or village is predicted to fail in the next 72 h at this rainfall.`}
+/* ---------- CanSat probes ---------- */
+S.probes=[];let drop=null;
+GS.hook.fn=(R_,Pa,cum,m0,veg)=>{if(!S.probes.length)return;const moist=Math.min(1,m0+cum/700);
+ for(let k=0;k<Pa.length;k++){const i=k%NX,j=(k/NX)|0;let sh=0;
+  for(const p of S.probes){const d2=(i-p.i)**2+(j-p.j)**2;if(d2>400)continue;sh+=2.1*(p.rel-moist)*Math.exp(-d2/72)+(p.tilt>3?3*Math.exp(-d2/18):0)}
+  if(sh){const q=Math.min(.9999,Math.max(1e-4,Pa[k]));Pa[k]=1/(1+Math.exp(-(Math.log(q/(1-q))+sh)))}}};
+$('#deployC').addEventListener('click',()=>{document.body.classList.toggle('picking');$('#deployC').textContent=document.body.classList.contains('picking')?'Click the map…':'Deploy CanSat'});
+$('#clearC').addEventListener('click',()=>{S.probes=[];$('#hudc').hidden=true;renderProbes();full()});
+mc.addEventListener('click',e=>{if(!document.body.classList.contains('picking')||drop)return;document.body.classList.remove('picking');$('#deployC').textContent='Deploy CanSat';
+ const r=mc.getBoundingClientRect(),i=Math.floor((e.clientX-r.left)/cw),j=Math.floor((e.clientY-r.top)/(mH/NY));if(i<0||j<0||i>=NX||j>=NY)return;
+ const k=j*NX+i,c=R.cells[k],m=Math.min(1,S.m0+H.cum[S.hour]/700),anom=c.rd<2.5?.1:c.slope>30?.04:0,vwc=Math.min(.55,.15+.3*m+anom+(Math.random()-.5)*.02),tilt=P[k]>.55?4+Math.random()*4:.2+Math.random()*.3;
+ drop={id:`PROBE-${String(S.probes.length+1).padStart(2,'0')}`,i,j,c,alt:300,vwc,rel:Math.max(0,Math.min(1,(vwc-.15)/.3)),tilt,t0:performance.now()};});
+function pres(h){return 1013.25*Math.pow(1-2.25577e-5*h,5.25588)}
+function hud(d,ground){const el=$('#hudc');el.hidden=false;const al=ground&&d.tilt>3;$('#hcT').textContent=`${d.id} · simulated`;
+ const ph=$('#hcP');ph.textContent=al?'SLOPE MOVEMENT':ground?'ON GROUND':'DESCENT';ph.className=al?'a':ground?'g':'';
+ $('#hcA').textContent=ground?`${(d.vwc*100).toFixed(0)}%`:`${d.alt.toFixed(0)} m`;$('#hcU').textContent=ground?'soil moisture':'above ground · 6.5 m/s';
+ const msl=d.c.elev+(ground?0:d.alt),tg=26-.0065*d.c.elev;
+ const cells=ground?[[`${d.tilt.toFixed(1)}°`,'tilt'],[`${(d.vwc*100).toFixed(0)}%`,'soil'],[`${fmt(d.c.elev)} m`,'elevation']]:[[pres(msl).toFixed(1),'pressure hPa'],[`${(tg-.0065*d.alt).toFixed(1)}°C`,'temperature'],[`${(78+d.alt*.012).toFixed(0)}%`,'humidity']];
+ $('#hcG').innerHTML=cells.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('#hcV').textContent=!ground?'Profiling the air column on the way down.':al?'Tilt above 3°: possible slope creep. Risk raised within ~300 m.':`Soil reading replaces the forecast guess within ~600 m.`}
+function drawProbes(t,X,Y,pulse){
+ for(const p of S.probes){const x=X(p.i+.5),y=Y(p.j+.5),al=p.tilt>3;mx.strokeStyle=al?`rgba(224,48,30,${1-pulse})`:`rgba(58,166,255,${1-pulse})`;mx.lineWidth=2;mx.beginPath();mx.arc(x,y,8+pulse*14,0,7);mx.stroke();
+  mx.fillStyle=al?'#e0301e':'#3aa6ff';mx.strokeStyle='#fff';mx.lineWidth=1.5;mx.fillRect(x-5,y-7,10,14);mx.strokeRect(x-5,y-7,10,14)}
+ if(drop){const el=(t-drop.t0)/1000;drop.alt=Math.max(0,300-el*80);const x=X(drop.i+.5),y=Y(drop.j+.5)-drop.alt*.35;
+  mx.fillStyle='rgba(0,0,0,.25)';mx.beginPath();mx.ellipse(X(drop.i+.5),Y(drop.j+.5),8,3,0,0,7);mx.fill();
+  mx.fillStyle='#ff5a36';mx.beginPath();mx.moveTo(x-16,y-14);mx.quadraticCurveTo(x,y-34,x+16,y-14);mx.closePath();mx.fill();
+  mx.strokeStyle='#fff';mx.lineWidth=1;mx.beginPath();mx.moveTo(x-15,y-14);mx.lineTo(x-3,y);mx.moveTo(x+15,y-14);mx.lineTo(x+3,y);mx.stroke();mx.fillStyle='#3aa6ff';mx.fillRect(x-4,y,8,11);
+  hud(drop,false);if(drop.alt<=0){const d=drop;drop=null;S.probes.push(d);hud(d,true);renderProbes();full()}}}
+function renderProbes(){$('#probesL').innerHTML=S.probes.map(p=>`<li class="${p.tilt>3?'al':''}"><span><b>${p.id}</b> soil ${(p.vwc*100).toFixed(0)}% · tilt ${p.tilt.toFixed(1)}°</span><span>${p.tilt>3?'ALERT':'OK'}</span></li>`).join('')}
 /* ---------- init ---------- */
 buildRegion();syncCtl();full();show();
 $$('.rv,.flow,[data-count],.bars .fl').forEach(el=>io.observe(el));
 requestAnimationFrame(loop);
 }
 
+</script>
+<script type="module">
+/* GeoSentinel Probe – CanSat CAD review viewer (three.js). Units: millimetres. */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const CSS = `
+.cs3d{position:relative;width:100%;height:100%;min-height:520px;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#16302a,#08130f 75%);font:14px/1.4 Barlow,system-ui,sans-serif;color:#e7f2ea;user-select:none}
+.cs3d canvas{display:block;width:100%;height:100%;outline:none}
+.cs3d svg.lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cs3d .lbl3{position:absolute;transform:translateY(-50%);white-space:nowrap;font:600 12.5px Barlow,sans-serif;padding:3px 8px;border-radius:6px;background:rgba(8,19,15,.82);border:1px solid rgba(127,209,155,.35);cursor:pointer;transition:opacity .25s}
+.cs3d .lbl3.sel{border-color:#ff5a36;background:rgba(255,90,54,.25)}
+.cs3d .tb{position:absolute;left:14px;top:14px;background:rgba(8,19,15,.78);border:1px solid rgba(127,209,155,.3);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;min-width:230px;backdrop-filter:blur(6px)}
+.cs3d .tb b{display:block;font:700 18px "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em;color:#fff}
+.cs3d .tb .row{display:flex;justify-content:space-between;gap:14px;color:#a9c4b5}.cs3d .tb .row span:last-child{color:#e7f2ea;font-variant-numeric:tabular-nums}
+.cs3d .bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(8,19,15,.82);border:1px solid rgba(127,209,155,.3);border-radius:12px;padding:6px;backdrop-filter:blur(6px);max-width:calc(100% - 28px)}
+.cs3d .bar button{border:0;background:transparent;color:#a9c4b5;font:600 13px Barlow,sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:36px}
+.cs3d .bar button.on{background:#e7f2ea;color:#08130f}
+.cs3d .bar input{width:110px;accent-color:#ff5a36}
+.cs3d .bar .sep{width:1px;height:24px;background:rgba(127,209,155,.3);margin:0 4px}
+.cs3d .bom{position:absolute;right:14px;top:14px;bottom:76px;width:250px;background:rgba(8,19,15,.78);border:1px solid rgba(127,209,155,.3);border-radius:10px;padding:10px;overflow-y:auto;backdrop-filter:blur(6px)}
+.cs3d .bom h4{margin:0 0 6px;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#7fd19b}
+.cs3d .bom li{list-style:none;display:grid;grid-template-columns:18px 1fr auto;gap:6px;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:12.5px}
+.cs3d .bom ul{margin:0;padding:0}.cs3d .bom li:hover{background:rgba(255,255,255,.06)}.cs3d .bom li.sel{background:rgba(255,90,54,.22)}
+.cs3d .bom li i{font-style:normal;color:#7fd19b;font-variant-numeric:tabular-nums}.cs3d .bom li em{font-style:normal;color:#a9c4b5;font-variant-numeric:tabular-nums}
+.cs3d .bom .tot{display:flex;justify-content:space-between;border-top:1px solid rgba(127,209,155,.3);margin-top:6px;padding:6px 6px 0;font-weight:600}
+.cs3d .info{position:absolute;left:14px;bottom:76px;width:300px;background:rgba(8,19,15,.88);border:1px solid #ff5a36;border-radius:10px;padding:12px;backdrop-filter:blur(6px)}
+.cs3d .info[hidden]{display:none}.cs3d .info b{font:700 18px "Barlow Condensed",sans-serif;display:block}
+.cs3d .info p{margin:4px 0;color:#cfe3d7;font-size:13px}.cs3d .info .k{color:#7fd19b;font-weight:600}
+.cs3d .tele{position:absolute;left:14px;bottom:76px;width:260px;background:rgba(8,19,15,.88);border:1px solid #3aa6ff;border-radius:10px;padding:12px;font-variant-numeric:tabular-nums}
+.cs3d .tele[hidden]{display:none}.cs3d .tele b{font:700 34px/1 "Barlow Condensed",sans-serif;display:block}.cs3d .tele .ph{font:700 12px "Barlow Condensed";letter-spacing:.06em;color:#3aa6ff}
+.cs3d .tele .g{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:6px;font-size:12.5px;color:#a9c4b5}.cs3d .tele .g span:nth-child(even){color:#e7f2ea;text-align:right}
+.cs3d .hint{position:absolute;right:14px;bottom:76px;font-size:11.5px;color:#7d968b}
+.cs3d .load{position:absolute;inset:0;display:grid;place-items:center;color:#a9c4b5;font-size:14px}
+@media (max-width:820px){.cs3d .bom{display:none}.cs3d .tb{min-width:0}.cs3d .hint{display:none}}
+`;
+
+const BOM = [
+  {k: 'shell', n: 'Outer shell (2 halves)', f: 'Anodised aluminium tube with vent slots so the air sensor reads outside air.', s: 'Ø66 × 103 mm, 1.5 mm wall', m: 46},
+  {k: 'caps', n: 'End caps + landing ring', f: 'Close the can; rubber ring absorbs the landing.', s: 'PETG, TPU bumper', m: 16},
+  {k: 'chute', n: 'Parachute pack', f: 'Slows the fall to about 6.5 m/s so the probe lands intact.', s: 'Ø450 mm ripstop canopy, 8 lines', m: 18},
+  {k: 'ant', n: 'LoRa antenna', f: 'Quarter-wave whip for 865–867 MHz, reaching the control room without cell towers.', s: '82 mm whip, SMA', m: 4},
+  {k: 'gps', n: 'GPS NEO-M8N', f: 'Fixes where the probe lands so the reading goes on the right 100 m cell.', s: '25 × 25 mm ceramic patch, 10 Hz', m: 14},
+  {k: 'lora', n: 'LoRa RFM95W', f: 'Long-range radio link, several km line-of-sight.', s: 'SX1276, +20 dBm', m: 3},
+  {k: 'esp', n: 'ESP32 DevKit', f: 'Flight computer: reads every sensor, decides descent or ground, sends packets.', s: 'Dual-core 240 MHz, Wi-Fi/BLE', m: 9},
+  {k: 'bme', n: 'BME280', f: 'Pressure (altitude), temperature, humidity on the way down.', s: '±1 hPa, ±1 °C, ±3 % RH', m: 1},
+  {k: 'mpu', n: 'MPU6050 IMU', f: 'Tilt and vibration after landing: the first sign a slope is creeping.', s: '6-axis, ±4 g', m: 2},
+  {k: 'sd', n: 'microSD logger', f: 'Keeps every packet even if the radio drops.', s: 'SPI, 8 GB', m: 4},
+  {k: 'pwr', n: 'LiPo + TP4056', f: 'Power for about 30 h of ground reporting; USB-C charging.', s: '3.7 V 1000 mAh', m: 25},
+  {k: 'us', n: 'JSN-SR04T ultrasonic', f: 'Measures water depth under the probe for floods.', s: 'Waterproof, 25–450 cm', m: 26},
+  {k: 'soil', n: 'Soil-moisture spike', f: 'Capacitive probe that goes into the ground on landing.', s: 'v2.0 capacitive, 60 mm', m: 6},
+  {k: 'frame', n: 'Deck stack + wiring', f: '4 PCB decks on M3 brass rods, colour-coded harness.', s: '4 × FR4 decks, 4 × M3', m: 37},
+];
+
+function tex(draw, w = 512, h = 128) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+function mountCanSat(root, opt = {}) {
+  if (!document.getElementById('cs3d-css')) { const st = document.createElement('style'); st.id = 'cs3d-css'; st.textContent = CSS; document.head.appendChild(st); }
+  root.classList.add('cs3d');
+  root.innerHTML = `<div class="load">Loading CAD model…</div>`;
+  const W = () => root.clientWidth, H = () => root.clientHeight;
+
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: !!opt.preserve});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  renderer.setSize(W(), H());
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
+  root.innerHTML = '';
+  root.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(32, W() / H(), 1, 20000);
+  camera.position.set(330, 230, 380);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 45, 0); controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 120; controls.maxDistance = 1400; controls.autoRotateSpeed = 0.8;
+
+  scene.add(new THREE.HemisphereLight(0xdfffee, 0x0b1a14, 0.55));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(220, 420, 160); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, {left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1600}); sun.shadow.bias = -0.0004;
+  scene.add(sun);
+  const rim = new THREE.DirectionalLight(0x7fd19b, 0.8); rim.position.set(-300, 120, -260); scene.add(rim);
+
+  const floorY = -78;
+  const grid = new THREE.GridHelper(700, 70, 0x2b5446, 0x16302a); grid.position.y = floorY; scene.add(grid);
+  const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.ShadowMaterial({opacity: 0.35}));
+  shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = floorY + 0.1; shadowCatcher.receiveShadow = true; scene.add(shadowCatcher);
+
+  // ---------------------------------------------------------------- materials
+  const M = {
+    shell: new THREE.MeshPhysicalMaterial({color: 0x2b5446, metalness: 0.85, roughness: 0.38, clearcoat: 0.4, clearcoatRoughness: 0.3, side: THREE.DoubleSide}),
+    cap: new THREE.MeshPhysicalMaterial({color: 0x1b2a25, metalness: 0.1, roughness: 0.55, clearcoat: 0.2}),
+    rubber: new THREE.MeshStandardMaterial({color: 0x0d0f0e, roughness: 0.9}),
+    alu: new THREE.MeshPhysicalMaterial({color: 0xd0d4d9, metalness: 1, roughness: 0.28}),
+    brass: new THREE.MeshPhysicalMaterial({color: 0xc59a5a, metalness: 1, roughness: 0.3}),
+    gold: new THREE.MeshPhysicalMaterial({color: 0xe0b25a, metalness: 1, roughness: 0.22}),
+    pcbG: new THREE.MeshPhysicalMaterial({color: 0x1d6b40, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.25}),
+    pcbK: new THREE.MeshPhysicalMaterial({color: 0x17191b, roughness: 0.45, clearcoat: 0.6}),
+    pcbB: new THREE.MeshPhysicalMaterial({color: 0x1c4ea6, roughness: 0.45, clearcoat: 0.6}),
+    pcbP: new THREE.MeshPhysicalMaterial({color: 0x5a2a88, roughness: 0.45, clearcoat: 0.6}),
+    pcbDeck: new THREE.MeshPhysicalMaterial({color: 0x0f3a2a, roughness: 0.5, clearcoat: 0.5}),
+    chip: new THREE.MeshStandardMaterial({color: 0x101112, roughness: 0.35}),
+    ceramic: new THREE.MeshStandardMaterial({color: 0xc9a46a, roughness: 0.6}),
+    white: new THREE.MeshStandardMaterial({color: 0xe8e8e2, roughness: 0.6}),
+    fabric: new THREE.MeshStandardMaterial({color: 0xff5a36, roughness: 0.95, side: THREE.DoubleSide}),
+    strap: new THREE.MeshStandardMaterial({color: 0x1a1a1a, roughness: 0.8}),
+    lipo: new THREE.MeshPhysicalMaterial({color: 0x9aa3ad, metalness: 0.7, roughness: 0.35}),
+    mesh: new THREE.MeshStandardMaterial({color: 0x9aa0a6, metalness: 0.8, roughness: 0.5}),
+    wireR: new THREE.MeshStandardMaterial({color: 0xd02a1e, roughness: 0.5}), wireK: new THREE.MeshStandardMaterial({color: 0x161616, roughness: 0.5}),
+    wireY: new THREE.MeshStandardMaterial({color: 0xe3b81e, roughness: 0.5}), wireB: new THREE.MeshStandardMaterial({color: 0x2a6fe0, roughness: 0.5}),
+  };
+  const shellClip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+
+  const parts = {};     // k -> {group, base:Vector3, off:Vector3, center}
+  const model = new THREE.Group(); scene.add(model);
+  function part(k, off) { const g = new THREE.Group(); g.userData.k = k; model.add(g); parts[k] = {group: g, off: new THREE.Vector3(...off), base: new THREE.Vector3()}; return g; }
+  function mesh(geo, mat, g, pos = [0, 0, 0], rot = [0, 0, 0]) {
+    const m = new THREE.Mesh(geo, mat.clone()); m.position.set(...pos); m.rotation.set(...rot);
+    m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+  }
+  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  function pins(g, list, mat = M.gold) {        // list of [x,y,z]
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.64, 6, 0.64), mat.clone(), list.length);
+    const o = new THREE.Object3D();
+    list.forEach((p, i) => { o.position.set(...p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+    im.castShadow = true; g.add(im); return im;
+  }
+  function silk(g, text, w, d, pos, color = '#e8e8e2', bg = null) {
+    const t = tex((c, W_, H_) => { if (bg) { c.fillStyle = bg; c.fillRect(0, 0, W_, H_); } c.fillStyle = color; c.font = `600 ${H_ * 0.42}px Barlow, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W_ / 2, H_ / 2); }, 512, Math.round(512 * d / w));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({map: t, transparent: !bg, depthWrite: false}));
+    m.rotation.x = -Math.PI / 2; m.position.set(...pos); g.add(m); return m;
+  }
+
+  // ---------------------------------------------------------------- deck geometry (round PCB with rod holes and a cable notch)
+  const R_IN = 31, ROD = 22.5;
+  const rodXY = [[ROD * 0.7071, ROD * 0.7071], [-ROD * 0.7071, ROD * 0.7071], [-ROD * 0.7071, -ROD * 0.7071], [ROD * 0.7071, -ROD * 0.7071]];
+  function deckGeo() {
+    const s = new THREE.Shape(); s.absarc(0, 0, R_IN - 0.6, 0.12, Math.PI * 2 - 0.12, false); s.lineTo((R_IN - 6) * Math.cos(-0.12), (R_IN - 6) * Math.sin(-0.12)); s.absarc(0, 0, R_IN - 6, -0.12, 0.12, false); s.closePath();
+    rodXY.forEach(([x, y]) => { const h = new THREE.Path(); h.absarc(x, y, 1.7, 0, Math.PI * 2, true); s.holes.push(h); });
+    const g = new THREE.ExtrudeGeometry(s, {depth: 1.6, bevelEnabled: false, curveSegments: 48}); g.rotateX(-Math.PI / 2); return g;
+  }
+  const DECK = deckGeo();
+  function deck(g, y) {
+    mesh(DECK, M.pcbDeck, g, [0, y, 0]);
+    rodXY.forEach(([x, z]) => { mesh(new THREE.CylinderGeometry(3, 3, 3, 6), M.brass, g, [x, y + 3.1, -z]); mesh(new THREE.CylinderGeometry(3, 3, 3, 6), M.brass, g, [x, y - 1.5, -z]); });
+  }
+
+  // ---------------------------------------------------------------- SHELL (two halves so the exploded view can open it)
+  const shellG = part('shell', [0, 0, 0]);
+  const sh1 = new THREE.Group(), sh2 = new THREE.Group(); shellG.add(sh1, sh2); shellG.userData.halves = [sh1, sh2];
+  const SH = 103, SY = 4 + SH / 2;
+  const logo = tex((c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(231,242,234,.92)'; c.font = '700 64px "Barlow Condensed", Arial Narrow, sans-serif'; c.textAlign = 'center'; c.fillText('GEOSENTINEL PROBE', w / 2, 92); c.font = '500 34px Barlow, Arial, sans-serif'; c.fillStyle = 'rgba(127,209,155,.9)'; c.fillText('REV A · CANSAT · LORA 866 MHz', w / 2, 140); c.fillStyle = '#ff5a36'; c.fillRect(w / 2 - 120, 160, 240, 6); }, 1024, 200);
+  [[sh1, 0], [sh2, Math.PI]].forEach(([g, a0]) => {
+    const outer = new THREE.CylinderGeometry(33, 33, SH, 96, 1, true, a0, Math.PI);
+    const inner = new THREE.CylinderGeometry(31.5, 31.5, SH, 96, 1, true, a0, Math.PI);
+    const mo = mesh(outer, M.shell, g, [0, SY, 0]); const mi = mesh(inner, M.shell, g, [0, SY, 0]);
+    mo.userData.shell = mi.userData.shell = true;
+    // seam flanges
+    for (const a of [a0, a0 + Math.PI]) mesh(box(1.5, SH, 1.4), M.shell, g, [32.2 * Math.sin(a), SY, 32.2 * Math.cos(a)], [0, a, 0]).userData.shell = true;
+    // vent slots
+    for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) {
+      const a = a0 + 0.22 + i * (Math.PI - 0.44) / 6;
+      const sl = mesh(box(2.2, 11, 1.2), M.rubber, g, [33.05 * Math.sin(a), 58 + row * 14, 33.05 * Math.cos(a)], [0, a, 0]); sl.userData.shell = true;
+    }
+  });
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(33.08, 33.08, 22, 96, 1, true, -0.55, 1.1), new THREE.MeshBasicMaterial({map: logo, transparent: true, depthWrite: false}));
+  label.position.set(0, 28, 0); label.userData.shell = true; sh1.add(label);
+  // ---------------------------------------------------------------- CAPS
+  const capsG = part('caps', [0, 0, 0]);
+  const topCap = new THREE.Group(), botCap = new THREE.Group(); capsG.add(topCap, botCap); capsG.userData.split = [topCap, botCap];
+  mesh(new THREE.CylinderGeometry(33.4, 33.4, 4, 96), M.cap, botCap, [0, 2, 0]);
+  mesh(new THREE.TorusGeometry(31.5, 2.4, 16, 96), M.rubber, botCap, [0, -0.6, 0], [Math.PI / 2, 0, 0]);
+  mesh(new THREE.CylinderGeometry(33.4, 33.4, 4, 96), M.cap, topCap, [0, 109, 0]);
+  mesh(new THREE.CylinderGeometry(34, 34, 1.2, 96), M.alu, topCap, [0, 111.6, 0]);
+  mesh(new THREE.TorusGeometry(5, 1.4, 12, 32), M.alu, topCap, [-14, 117, 0], [0, Math.PI / 2, 0]);
+  mesh(new THREE.CylinderGeometry(3, 3, 4, 16), M.alu, topCap, [-14, 113.5, 0]);
+  // ---------------------------------------------------------------- RODS + DECKS (frame)
+  const frameG = part('frame', [0, 0, 0]);
+  rodXY.forEach(([x, z]) => mesh(new THREE.CylinderGeometry(1.5, 1.5, 104, 16), M.brass, frameG, [x, 56, -z]));
+  const wire = (pts, mat, r = 0.7) => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))); mesh(new THREE.TubeGeometry(c, 64, r, 8), mat, frameG); };
+  const wx = R_IN - 3;
+  wire([[wx, 16, 0.5], [wx + 0.6, 40, 0.8], [wx, 64, 0.5], [wx + 0.6, 88, 1]], M.wireR);
+  wire([[wx, 16, -1.2], [wx + 0.6, 40, -1.4], [wx, 64, -1.2], [wx + 0.6, 88, -1.5]], M.wireK);
+  wire([[wx - 0.5, 40, 2.4], [wx, 52, 2.8], [wx - 0.5, 64, 2.4]], M.wireY);
+  wire([[wx - 0.5, 64, -3], [wx, 76, -3.4], [wx - 0.5, 88, -3]], M.wireB);
+  // ---------------------------------------------------------------- POWER deck (y 14)
+  const pwr = part('pwr', [0, -46, 0]);
+  deck(pwr, 12);
+  const lp = mesh(box(52, 7, 32), M.lipo, pwr, [-1, 17.4, -4]);
+  mesh(new THREE.PlaneGeometry(40, 22), new THREE.MeshBasicMaterial({map: tex((c, w, h) => { c.fillStyle = '#1f4fa0'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 54px Barlow, Arial'; c.fillText('LiPo 3.7V', 30, 80); c.font = '500 40px Barlow, Arial'; c.fillText('1000 mAh · 1S · 3.7 Wh', 30, 140); c.fillStyle = '#ff5a36'; c.fillRect(30, 170, 200, 10); }, 512, 280)}), pwr, [-1, 21, -4], [-Math.PI / 2, 0, 0]);
+  mesh(box(26, 1.2, 17), M.pcbB, pwr, [8, 14.2, 19]);
+  mesh(box(9, 3.2, 7.5), M.alu, pwr, [-4, 16.4, 19]);       // USB-C
+  mesh(box(4, 1.2, 4), M.chip, pwr, [10, 15.4, 19]);
+  mesh(box(8, 4, 4), M.white, pwr, [18, 16, 6]);             // slide switch
+  mesh(box(3, 2.6, 1.2), M.chip, pwr, [18, 19, 6]);
+  mesh(new THREE.CylinderGeometry(1.6, 1.6, 1, 12), new THREE.MeshStandardMaterial({color: 0xff3b1f, emissive: 0xff3b1f, emissiveIntensity: 1.5}), pwr, [14, 15.3, 22]);
+  // ---------------------------------------------------------------- SENSOR deck (y 38)
+  const bme = part('bme', [-30, -18, 22]); const mpu = part('mpu', [30, -18, 22]); const sd = part('sd', [0, -18, -34]);
+  deck(frameG, 38);
+  mesh(box(13, 1.2, 10.5), M.pcbP, bme, [-12, 39.8, 9]); mesh(box(2.5, 1, 2.5), M.alu, bme, [-12, 40.9, 9]);
+  pins(bme, [0, 1, 2, 3, 4, 5].map(i => [-17.5 + i * 2.54 * 0.85, 37.5, 4.4]));
+  silk(bme, 'BME280', 10, 3, [-12, 40.45, 12.5]);
+  mesh(box(21, 1.2, 15.6), M.pcbB, mpu, [11, 39.8, 8]); mesh(box(4, 0.9, 4), M.chip, mpu, [11, 40.8, 8]);
+  pins(mpu, [0, 1, 2, 3, 4, 5, 6, 7].map(i => [2 + i * 2.54, 37.5, 1]));
+  silk(mpu, 'GY-521 MPU6050', 18, 3, [11, 40.45, 13.5]);
+  mesh(box(18, 1.2, 20), M.pcbB, sd, [-2, 39.8, -14]); mesh(box(12, 1.6, 12), M.alu, sd, [-2, 41, -16]);
+  mesh(box(11, 0.8, 9), new THREE.MeshStandardMaterial({color: 0x222831, roughness: .4}), sd, [-2, 42, -19]);
+  silk(sd, 'microSD', 12, 3, [-2, 40.45, -5.5]);
+  // ---------------------------------------------------------------- ESP32 deck (y 62)
+  const esp = part('esp', [0, 14, -40]);
+  deck(frameG, 62);
+  mesh(box(51, 1.6, 28), M.pcbK, esp, [0, 64.2, 0]);
+  mesh(box(18, 0.8, 25.5), M.pcbB, esp, [-14, 65.4, 0]);
+  mesh(box(16, 2.4, 17.6), M.alu, esp, [-12, 66.8, 0]);
+  silk(esp, 'ESP32-WROOM-32', 15, 3, [-12, 68.05, -3], '#2a2d31');
+  for (let i = 0; i < 6; i++) mesh(box(0.6, 0.3, 6 - (i % 2) * 2), M.gold, esp, [-23 + i * 1.2, 65.9, 0]);
+  mesh(box(7.5, 3, 6), M.alu, esp, [24, 66.4, 0]);           // micro-USB
+  mesh(box(6, 1.4, 4), M.chip, esp, [10, 65.7, 0]);          // USB-UART
+  [[18, 9], [18, -9]].forEach(([x, z]) => { mesh(box(5, 1.6, 5), M.alu, esp, [x, 65.6, z]); mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.8, 12), M.chip, esp, [x, 66.7, z]); });
+  pins(esp, Array.from({length: 30}, (_, i) => [-21.6 + (i % 15) * 2.54 * 1.2, 61.5, i < 15 ? 12.7 : -12.7]));
+  silk(esp, 'ESP32 DEVKIT V1', 20, 3.4, [6, 65.05, 9], '#e8e8e2');
+  // ---------------------------------------------------------------- COMMS deck (y 86): GPS + LoRa
+  const gps = part('gps', [-26, 40, 0]); const lora = part('lora', [26, 40, 0]);
+  deck(frameG, 86);
+  mesh(box(25, 1.2, 35), M.pcbB, gps, [-10, 88.4, 0]); mesh(box(25, 4, 25), M.ceramic, gps, [-10, 91, 3]);
+  mesh(box(7, 0.6, 7), M.alu, gps, [-10, 93.3, 3]); mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.8, 12), M.gold, gps, [-10, 93.8, 3]);
+  mesh(box(10, 2, 10), M.alu, gps, [-10, 89.4, -13]); silk(gps, 'NEO-M8N', 9, 2.6, [-10, 90.45, -13], '#2a2d31');
+  mesh(box(16, 1.2, 16), M.pcbG, lora, [13, 88.4, -2]); mesh(box(14, 1.6, 14), M.alu, lora, [13, 89.8, -2]);
+  silk(lora, 'RFM95W 868', 12, 3, [13, 90.65, -2], '#2a2d31');
+  mesh(new THREE.CylinderGeometry(3, 3, 8, 6), M.gold, lora, [13, 93, 9]);  // SMA
+  const coax = new THREE.CatmullRomCurve3([[13, 96, 9], [10, 102, 6], [4, 106, 2], [2, 110, 0]].map(p => new THREE.Vector3(...p)));
+  mesh(new THREE.TubeGeometry(coax, 32, 0.9, 8), M.wireK, lora);
+  // ---------------------------------------------------------------- ANTENNA + PARACHUTE (on top)
+  const ant = part('ant', [0, 90, 0]);
+  mesh(new THREE.CylinderGeometry(3.2, 3.2, 6, 16), M.chip, ant, [2, 115, 0]);
+  mesh(new THREE.CylinderGeometry(1.1, 0.8, 82, 12), M.chip, ant, [2, 159, 0]);
+  mesh(new THREE.SphereGeometry(1.4, 12, 12), M.chip, ant, [2, 200, 0]);
+  const chute = part('chute', [-30, 130, 0]);
+  const pack = new THREE.Group(); chute.add(pack);
+  mesh(new THREE.CylinderGeometry(13, 14, 20, 32), M.fabric, pack, [-14, 124, 10]);
+  mesh(new THREE.SphereGeometry(13, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.fabric, pack, [-14, 134, 10]);
+  [-5, 5].forEach(o => mesh(new THREE.TorusGeometry(14.2, 0.8, 8, 40), M.strap, pack, [-14, 124 + o, 10], [Math.PI / 2, 0, 0]));
+  // deployed canopy (mission mode)
+  const canopy = new THREE.Group(); chute.add(canopy); canopy.visible = false;
+  const capG = new THREE.SphereGeometry(110, 48, 16, 0, Math.PI * 2, 0, Math.PI * 0.42);
+  const capM = mesh(capG, M.fabric, canopy, [0, 330, 0]);
+  const gores = new THREE.Mesh(new THREE.SphereGeometry(110.4, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), new THREE.MeshBasicMaterial({color: 0xffffff, wireframe: true, transparent: true, opacity: .25}));
+  gores.position.y = 330; canopy.add(gores);
+  const lineGeo = new THREE.BufferGeometry(); const lp_ = [];
+  const rimY = 330 + 110 * Math.cos(Math.PI * 0.42), rimR = 110 * Math.sin(Math.PI * 0.42);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; lp_.push(-14, 117, 0, rimR * Math.cos(a), rimY, rimR * Math.sin(a)); }
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(lp_, 3));
+  canopy.add(new THREE.LineSegments(lineGeo, new THREE.LineBasicMaterial({color: 0xe7f2ea, transparent: true, opacity: .7})));
+  // ---------------------------------------------------------------- BOTTOM sensors: ultrasonic + soil spike
+  const us = part('us', [-28, -40, 0]); const soil = part('soil', [30, -40, 0]);
+  mesh(new THREE.CylinderGeometry(9.5, 9.5, 14, 40), M.chip, us, [-12, -3, 0]);
+  mesh(new THREE.CylinderGeometry(8.2, 8.2, 0.6, 40), M.mesh, us, [-12, -10.2, 0]);
+  mesh(box(20, 1.2, 14), M.pcbG, us, [-12, 7, -14]);
+  const soilBlade = new THREE.Group(); soil.add(soilBlade);
+  mesh(box(20, 62, 1.6), M.pcbK, soilBlade, [14, -27, 0]);
+  const tip = new THREE.Shape(); tip.moveTo(-10, 0); tip.lineTo(10, 0); tip.lineTo(0, -10); tip.closePath();
+  const tg = new THREE.ExtrudeGeometry(tip, {depth: 1.6, bevelEnabled: false}); tg.translate(0, 0, -0.8);
+  mesh(tg, M.pcbK, soilBlade, [14, -58, 0]);
+  for (let i = 0; i < 4; i++) mesh(box(i % 2 ? 2 : 13, 0.4, 0.2), M.gold, soilBlade, [14, -46 + i * 8, 0.9]);
+  const soilTex = tex((c, w, h) => { c.fillStyle = 'rgba(0,0,0,0)'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8e8e2'; c.font = '600 46px Barlow, Arial'; c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText('Capacitive Soil Moisture v2.0', 0, 16); c.restore(); }, 128, 1024);
+  const st_ = new THREE.Mesh(new THREE.PlaneGeometry(10, 46), new THREE.MeshBasicMaterial({map: soilTex, transparent: true, depthWrite: false})); st_.position.set(14, -22, 0.85); soilBlade.add(st_);
+
+  // part centres and base positions
+  for (const k in parts) {
+    const b = new THREE.Box3().setFromObject(parts[k].group); parts[k].center = b.getCenter(new THREE.Vector3());
+    parts[k].group.traverse(o => { if (o.isMesh || o.isInstancedMesh) o.userData.k = k; });
+  }
+
+  // ---------------------------------------------------------------- UI
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('lead'); root.appendChild(svg);
+  const labels = {};
+  BOM.forEach(b => { const d = document.createElement('div'); d.className = 'lbl3'; d.textContent = b.n; d.onclick = () => select(b.k); root.appendChild(d); labels[b.k] = d; });
+  const total = BOM.reduce((a, b) => a + b.m, 0);
+  root.insertAdjacentHTML('beforeend', `
+   <div class="tb"><b>GeoSentinel Probe · Rev A</b>
+    <div class="row"><span>Drawing</span><span>CanSat assembly · CAD review</span></div>
+    <div class="row"><span>Envelope</span><span>Ø66 × 115 mm (soda can)</span></div>
+    <div class="row"><span>Mass (est.)</span><span>${total} g</span></div>
+    <div class="row"><span>Descent</span><span>≈6.5 m/s under canopy</span></div>
+    <div class="row"><span>Link</span><span>LoRa 865–867 MHz + Wi-Fi</span></div></div>
+   <div class="bom"><h4>BILL OF MATERIALS</h4><ul>${BOM.map((b, i) => `<li data-k="${b.k}"><i>${i + 1}</i><span>${b.n}</span><em>${b.m} g</em></li>`).join('')}</ul><div class="tot"><span>Total (estimated)</span><span>${total} g</span></div></div>
+   <div class="info" hidden></div>
+   <div class="tele" hidden><div class="ph">DESCENT</div><b>0 m</b><div class="g"></div></div>
+   <div class="hint">Drag to orbit · scroll to zoom · click a part</div>
+   <div class="bar">
+    <button data-m="assembled">Assembled</button><button data-m="exploded" class="on">Exploded</button><button data-m="section">Section</button><button data-m="xray">X-ray</button><button data-m="mission">Mission</button>
+    <span class="sep"></span><input type="range" min="0" max="100" value="100" aria-label="Explode amount">
+    <span class="sep"></span><button data-v="iso">ISO</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-r="1" class="on">Spin</button>
+   </div>`);
+  const $ = s => root.querySelector(s);
+  $('.bom ul').onclick = e => { const li = e.target.closest('li'); if (li) select(li.dataset.k); };
+  let mode = 'exploded', explodeT = 1, explode = 2.2, sel = null, spin = true, missionT0 = 0;
+  const slider = $('.bar input');
+  slider.oninput = () => { explodeT = slider.value / 100; if (mode === 'assembled' && explodeT > 0) setMode('exploded', true); };
+  $('.bar').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) setMode(b.dataset.m);
+    if (b.dataset.v) view(b.dataset.v);
+    if (b.dataset.r) { spin = !spin; b.classList.toggle('on', spin); }
+  };
+  function setMode(m, keep) {
+    mode = m; root.querySelectorAll('.bar [data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    if (!keep) explodeT = m === 'exploded' ? 1 : m === 'section' ? 0.25 : 0;
+    slider.value = explodeT * 100;
+    const x = m === 'xray', sec = m === 'section';
+    parts.shell.group.traverse(o => { if (o.isMesh && o.userData.shell) { o.material.transparent = x; o.material.opacity = x ? 0.13 : 1; o.material.depthWrite = !x; o.material.clippingPlanes = sec ? [shellClip] : []; o.material.needsUpdate = true; } });
+    parts.caps.group.traverse(o => { if (o.isMesh) { o.material.clippingPlanes = sec ? [shellClip] : []; o.material.needsUpdate = true; } });
+    const mis = m === 'mission';
+    canopy.visible = false; pack.visible = true; grid.visible = !mis; ground.visible = mis;
+    $('.tele').hidden = !mis; $('.info').hidden = mis || !sel;
+    if (mis) { missionT0 = performance.now(); select(null); controls.autoRotate = false; }
+    else { model.position.set(0, 0, 0); model.rotation.set(0, 0, 0); controls.target.set(0, 45, 0); }
+  }
+  function view(v) {
+    const d = camera.position.distanceTo(controls.target);
+    const to = v === 'top' ? [0.01, d, 0.01] : v === 'front' ? [0, 30, d] : [d * 0.6, d * 0.42, d * 0.68];
+    tween(camera.position, new THREE.Vector3(...to).add(new THREE.Vector3(controls.target.x, v === 'top' ? 0 : controls.target.y * 0.5, controls.target.z)), 700);
+  }
+  const tweens = [];
+  function tween(vec, to, ms) { tweens.push({vec, from: vec.clone(), to, t0: performance.now(), ms}); }
+  function select(k) {
+    sel = k;
+    root.querySelectorAll('.bom li').forEach(li => li.classList.toggle('sel', li.dataset.k === k));
+    for (const kk in labels) labels[kk].classList.toggle('sel', kk === k);
+    model.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && o.material.emissive) { const on = k && o.userData.k === k; o.material.emissive.setHex(on ? 0xff5a36 : 0x000000); o.material.emissiveIntensity = on ? 0.45 : 0; } });
+    const info = $('.info');
+    if (!k) { info.hidden = true; return; }
+    const b = BOM.find(x => x.k === k);
+    info.innerHTML = `<b>${b.n}</b><p>${b.f}</p><p><span class="k">Spec</span> ${b.s}</p><p><span class="k">Mass</span> ${b.m} g (estimated)</p>`;
+    info.hidden = mode === 'mission';
+    const c = parts[k].group.localToWorld(parts[k].center.clone());
+    tween(controls.target, c, 600);
+  }
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let downAt = null;
+  renderer.domElement.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5 || mode === 'mission') return;
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(model.children, true).find(h => h.object.visible && h.object.userData.k && !(mode === 'xray' && h.object.userData.shell));
+    select(hit ? hit.object.userData.k : null);
+  });
+
+  // ---------------------------------------------------------------- mission ground
+  const groundTex = tex((c, w, h) => {
+    c.fillStyle = '#28462f'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { c.fillStyle = `hsla(${90 + Math.random() * 40},${30 + Math.random() * 30}%,${15 + Math.random() * 18}%,.6)`; c.fillRect(Math.random() * w, Math.random() * h, 3, 3); }
+  }, 1024, 1024);
+  groundTex.wrapS = groundTex.wrapT = THREE.RepeatWrapping; groundTex.repeat.set(6, 6);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1400, 64), new THREE.MeshStandardMaterial({map: groundTex, roughness: 1}));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -12; ground.receiveShadow = true; ground.visible = false; scene.add(ground);
+  const rings = []; for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(10, 0.8, 8, 48), new THREE.MeshBasicMaterial({color: 0x3aa6ff, transparent: true, opacity: 0})); r.rotation.x = Math.PI / 2; scene.add(r); rings.push(r); }
+
+  // ---------------------------------------------------------------- loop
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const v3 = new THREE.Vector3(), p2 = new THREE.Vector3();
+  let t0 = performance.now(), introDone = false;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - (frame.last || now)) / 1000); frame.last = now;
+    // intro: parts fly in from far, then settle into the exploded view
+    const it = Math.min(1, (now - t0) / 2600);
+    if (!introDone) { explode = 2.2 - 1.2 * ease(it); if (it >= 1) introDone = true; }
+    else explode += (explodeT - explode) * Math.min(1, dt * 6);
+    for (const k in parts) {
+      const P = parts[k];
+      if (k === 'shell') { const [a, b] = P.group.userData.halves; a.position.set(-0 - 70 * explode, 0, 0); b.position.set(70 * explode, 0, 0); continue; }
+      if (k === 'caps') { const [tc, bc] = P.group.userData.split; tc.position.set(0, 110 * explode, 0); bc.position.set(0, -55 * explode, 0); continue; }
+      P.group.position.copy(P.off).multiplyScalar(explode);
+    }
+    // tweens
+    for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i], k = Math.min(1, (now - tw.t0) / tw.ms); tw.vec.lerpVectors(tw.from, tw.to, ease(k)); if (k >= 1) tweens.splice(i, 1); }
+    controls.autoRotate = spin && mode !== 'mission';
+    if (mode === 'mission') mission(now);
+    controls.update(); renderer.render(scene, camera);
+    leaders();
+    requestAnimationFrame(frame);
+  }
+  function mission(now) {
+    const T = 16, t = ((now - missionT0) / 1000) % T;
+    const startY = 900, landT = 9.5;
+    let y, phase;
+    if (t < 1) { y = startY - 80 * t * t; phase = 'RELEASED'; }
+    else if (t < landT) { const k = (t - 1) / (landT - 1); y = (startY - 80) * (1 - k); phase = 'DESCENT'; }
+    else { y = 0; phase = t < landT + 0.6 ? 'TOUCHDOWN' : 'ON GROUND · STREAMING'; }
+    const sway = t > 1.4 && t < landT ? Math.sin(t * 1.7) * 0.07 : 0;
+    model.position.set(Math.sin(t * 0.6) * 12 * (t < landT ? 1 : 0), y + 12, 0); model.rotation.z = sway;
+    const open = t < 1.2 ? 0 : Math.min(1, (t - 1.2) / 0.9);
+    canopy.visible = open > 0 && t < landT + 1.6; pack.visible = open === 0;
+    canopy.scale.setScalar(0.25 + 0.75 * open);
+    if (t > landT) { canopy.position.set(60 * (t - landT), -40 * (t - landT), 0); canopy.rotation.z = -0.8 * Math.min(1, t - landT); }
+    else { canopy.position.set(0, 0, 0); canopy.rotation.z = 0; }
+    // soil spike goes into the ground at touchdown: model sits lower once landed
+    if (t > landT) model.position.y = Math.max(-44, 12 - 140 * (t - landT));
+    // LoRa rings from the antenna once on the ground
+    rings.forEach((r, i) => { const k = ((t - landT - 0.8 - i * 0.6) % 1.8) / 1.8; const on = t > landT + 0.8 && k >= 0; r.visible = on; if (on) { r.scale.setScalar(1 + k * 14); r.material.opacity = (1 - k) * 0.8; r.position.set(model.position.x + 2, model.position.y + 200, 0); } });
+    // camera follows
+    const target = new THREE.Vector3(model.position.x, model.position.y + 90, 0);
+    controls.target.lerp(target, 0.08);
+    camera.position.lerp(p2.set(target.x + 380, target.y + 80, target.z + 420), 0.04);
+    const altM = Math.max(0, y / (startY - 80) * 120);
+    const msl = 905 + altM, pres = 1013.25 * Math.pow(1 - 2.25577e-5 * msl, 5.25588);
+    const tele = $('.tele'); tele.querySelector('.ph').textContent = phase;
+    tele.querySelector('b').textContent = t >= landT ? 'Ground' : `${altM.toFixed(0)} m`;
+    tele.querySelector('.g').innerHTML = (t < landT
+      ? [['Pressure', pres.toFixed(1) + ' hPa'], ['Temp', (24 - 0.0065 * altM).toFixed(1) + ' °C'], ['Humidity', (78 + altM * 0.02).toFixed(0) + ' %'], ['Descent', t < 1.4 ? '9.8 m/s²' : '6.5 m/s']]
+      : [['Soil', '41 %'], ['Tilt', (t > 13 ? 4.2 : 0.3).toFixed(1) + '°'], ['Water', '0 cm'], ['Link', 'LoRa TX ✓']]).map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('');
+  }
+  function leaders() {
+    const show = mode === 'exploded' || mode === 'section' || mode === 'xray';
+    const w = W(), h = H(); let out = '';
+    const items = [];
+    for (const b of BOM) {
+      const d = labels[b.k];
+      if (!show || !parts[b.k].group.visible) { d.style.opacity = 0; d.style.pointerEvents = 'none'; continue; }
+      v3.copy(parts[b.k].center); parts[b.k].group.localToWorld(v3); v3.project(camera);
+      const x = (v3.x + 1) / 2 * w, y = (1 - v3.y) / 2 * h;
+      items.push({b, d, x, y, left: x < w / 2});
+    }
+    const colL = 250, colR = w - (w > 820 ? 280 : 20);
+    for (const side of [true, false]) {
+      const list = items.filter(i => i.left === side).sort((a, c) => a.y - c.y);
+      let last = side ? root.querySelector('.tb').offsetHeight + 30 : 60;
+      for (const it of list) { it.ly = Math.max(it.y, last + 24); last = it.ly; }
+      let over = last - (h - 90); if (over > 0) for (const it of list) it.ly -= over * ((it.ly - 60) / Math.max(1, last - 60));
+      for (const it of list) {
+        const lx = side ? Math.min(colL, it.x - 60) : Math.max(colR - 160, it.x + 60);
+        it.d.style.opacity = 1; it.d.style.pointerEvents = 'auto';
+        const dw = it.d.offsetWidth;
+        const left = side ? lx - dw : lx; it.d.style.left = left + 'px'; it.d.style.top = it.ly + 'px';
+        const ex = side ? lx : lx;
+        out += `<polyline points="${it.x},${it.y} ${(it.x + ex) / 2},${it.ly} ${ex},${it.ly}" fill="none" stroke="${sel === it.b.k ? '#ff5a36' : 'rgba(127,209,155,.55)'}" stroke-width="1.2"/><circle cx="${it.x}" cy="${it.y}" r="2.6" fill="${sel === it.b.k ? '#ff5a36' : '#7fd19b'}"/>`;
+      }
+    }
+    svg.innerHTML = out;
+  }
+  new ResizeObserver(() => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); }).observe(root);
+  requestAnimationFrame(frame);
+  setMode('exploded', true); explodeT = 1;
+  return {setMode, select};
+}
+
+const el = document.getElementById('cad3d'); let done = false;
+const go = () => { if (done || !el.clientWidth) return; done = true; mountCanSat(el); };
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting && go()), {rootMargin: '200px'}).observe(el);
+window.addEventListener('hashchange', () => setTimeout(go, 400));
 </script>
 </body>
 </html>
